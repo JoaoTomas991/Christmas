@@ -4,7 +4,7 @@
 
   const { STRINGS, detect, remember } = window.I18N;
   const Sound = window.Sound;
-  const { Bubble, Eggs } = window;
+  const { Bubble, Eggs, Reward } = window;
 
   const $ = id => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,7 +21,6 @@
   let sledTimer = null;
   let sledFlight = null;
   let introRunning = false;
-  let eggSnowTimer = null;
   let eggLineTimer = null;
   const found = new Set();
 
@@ -102,7 +101,11 @@
     const s = t();
     $('hint').textContent = finale ? s.hintDone : clicks >= 3 ? s.hintSecret : s.hint;
     $('dots').textContent = '●'.repeat(clicks) + '○'.repeat(TOTAL_CLICKS - clicks);
-    $('eggs-count').textContent = `🎁 ${s.eggs}: ${found.size}/${Eggs.names.length}`;
+    const all = found.size === Eggs.names.length;
+    const count = $('eggs-count');
+    count.disabled = !all;
+    if (!all) count.textContent = `🎁 ${s.eggs}: ${found.size}/${Eggs.names.length}`;
+    else count.textContent = Reward.state === 'opened' ? `📜 ${s.diplomaBtn}` : `🎁 ${s.giftBtn}`;
   }
 
   // Reduz a letra até o texto caber. Só mede elementos visíveis.
@@ -137,7 +140,7 @@
     const labels = {
       fish: s.hint, santa: s.santa, sprout: s.sprout, octopus: s.octopus,
       'egg-moon': s.eggMoon, 'egg-window': s.eggWindow, 'egg-lights': s.eggLights,
-      stocking: s.eggStocking, 'egg-table': s.eggTable
+      stocking: s.eggStocking, 'egg-table': s.eggTable, gift: s.giftBtn
     };
     Object.entries(labels).forEach(([id, label]) => $(id).setAttribute('aria-label', label));
     $('toast').textContent = '';
@@ -234,7 +237,6 @@
   function intro() {
     timers.forEach(clearTimeout);
     timers = [];
-    clearTimeout(eggSnowTimer);
     clearTimeout(eggLineTimer);
     introRunning = false;
     resetPose();
@@ -471,6 +473,11 @@
 
   // ---------- as outras personagens e as surpresas ----------
 
+  function tapGift() {
+    clearTimeout(eggLineTimer);
+    Reward.tap();
+  }
+
   function tapCharacter(who) {
     clearTimeout(eggLineTimer);
     say(`${who}Poke`, { who });
@@ -491,17 +498,8 @@
     const isNew = !found.has(name);
     found.add(name);
     renderHint();
-    if (isNew && found.size === Eggs.names.length) celebrate(egg.delay);
-  }
-
-  function celebrate(delay) {
-    clearTimeout(eggSnowTimer);
-    eggSnowTimer = setTimeout(() => {
-      say('allFound');
-      Sound.play('tada');
-      startSnow();
-      eggSnowTimer = setTimeout(() => { if (!finale) stopSnow(); }, 8000);
-    }, delay + 4000);
+    // o presente cai depois de a última surpresa ser vista e comentada
+    if (isNew && found.size === Eggs.names.length) Reward.schedule(egg.delay + 3500);
   }
 
   // Clique, toque ou teclado (Enter e espaço).
@@ -544,6 +542,8 @@
   }
 
   onActivate($('fish'), poke);
+  onActivate($('gift'), tapGift);
+  $('eggs-count').addEventListener('click', tapGift);
   onActivate($('santa'), () => tapCharacter('santa'));
   onActivate($('sprout'), () => tapCharacter('sprout'));
   onActivate($('octopus'), () => tapCharacter('octopus'));
@@ -572,6 +572,14 @@
     setTimeout(() => { toast.textContent = ''; }, result === 'copied' ? 2500 : 8000);
   });
 
+  Reward.init({
+    say,
+    strings: t,
+    sound: name => Sound.play(name),
+    startSnow,
+    stopSnow: () => { if (!finale) stopSnow(); },
+    changed: renderHint
+  });
   buildBulbs();
   fillLanguages();
   applyLanguage();

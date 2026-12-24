@@ -122,7 +122,64 @@ button, select { font: inherit; cursor: pointer; }
 
 #lid, #oil, #potato, #particles, #cake, .steam { pointer-events: none; }
 
-.eggs-count { margin-bottom: 8px; font-size: .9rem; opacity: .9; }
+.eggs-count {
+  margin-bottom: 8px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.eggs-count:disabled { cursor: default; opacity: .9; }
+
+.eggs-count:enabled {
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: #241a12;
+  background: #ffd23f;
+}
+
+/* ---------- diploma ---------- */
+
+.diploma {
+  margin: auto;
+  width: min(420px, 94vw);
+  max-height: 96vh;
+  max-height: 96dvh;
+  padding: 14px;
+  border: 0;
+  border-radius: 18px;
+  text-align: center;
+  color: #fff;
+  background: #14213d;
+}
+
+.diploma::backdrop { background: rgb(0 0 0 / .7); }
+
+.diploma canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 56vh;
+  max-height: max(200px, min(56dvh, calc(100dvh - 290px)));
+  margin: 0 auto 10px;
+  outline: none;
+  border-radius: 8px;
+}
+
+.diploma-field { display: block; margin-bottom: 10px; font-weight: 700; }
+
+.diploma-field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem; /* abaixo de 16px o iPhone faz zoom */
+  text-align: center;
+}
 
 .bottombar {
   padding: 4px 12px max(12px, env(safe-area-inset-bottom));
@@ -224,7 +281,12 @@ button, select { font: inherit; cursor: pointer; }
 /* ecrãs baixos (telemóvel deitado) */
 @media (max-height: 520px) {
   .bubble { font-size: .88rem; padding: 14px 12px 8px; max-width: 230px; }
-  .eggs-count { position: absolute; left: 12px; bottom: 22px; margin: 0; }
+  .eggs-count { position: absolute; left: 12px; bottom: 16px; margin: 0; }
+  /* deitado: imagem à esquerda, botões à direita */
+  .diploma { width: min(640px, 96vw); padding: 10px; }
+  .diploma[open] { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .diploma canvas { max-height: calc(96dvh - 24px); margin: 0; }
+  .diploma-controls { flex: 1; min-width: 0; }
   .topbar { position: absolute; right: 0; bottom: 10px; }
   .hint { display: none; }
 }

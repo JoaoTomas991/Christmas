@@ -47,6 +47,10 @@ tempo de leitura. Só as personagens avançam a história. No cenário há cinco
 (Reis Magos), a janela (boneco de neve), as luzes (sinos), a meia (bengala doce e presente) e a
 toalha (bolo-rei).
 
+Quem encontrar as cinco recebe um presente gigante, que abre ao terceiro toque: lá dentro está a
+meia que faltava e um diploma de bom comportamento com os votos de Bom Natal. O diploma é
+desenhado no próprio browser (o nome não sai do aparelho) e pode ser guardado ou partilhado.
+
 ## Idiomas
 
 - Português (PT e BR), inglês, espanhol, francês, italiano e alemão.
