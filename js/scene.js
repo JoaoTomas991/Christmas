@@ -555,15 +555,11 @@
 
   // Clique, toque ou teclado (Enter e espaço) numa personagem ou surpresa.
   function onActivate(element, handler) {
-    const activate = () => {
-      if (Sound.autoStart()) renderSound();
-      handler();
-    };
-    element.addEventListener('click', activate);
+    element.addEventListener('click', handler);
     element.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
-      activate();
+      handler();
     });
   }
 
@@ -599,10 +595,7 @@
   onActivate($('fish'), poke);
   onActivate($('gift'), tapGift);
   $('reward-btn').addEventListener('click', tapGift);
-  document.querySelectorAll('[data-slot]').forEach(slot => slot.addEventListener('click', () => {
-    if (Sound.autoStart()) renderSound();
-    pickSlot(slot.dataset.slot);
-  }));
+  document.querySelectorAll('[data-slot]').forEach(slot => slot.addEventListener('click', () => pickSlot(slot.dataset.slot)));
   onActivate($('santa'), () => tapCharacter('santa'));
   onActivate($('sprout'), () => tapCharacter('sprout'));
   onActivate($('octopus'), () => tapCharacter('octopus'));

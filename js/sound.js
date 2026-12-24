@@ -1,9 +1,10 @@
-// Efeitos sonoros gerados com a Web Audio API. Ligam-se no primeiro toque na cena.
+// Efeitos sonoros gerados com a Web Audio API. Vêm ligados de origem.
 (function () {
   'use strict';
 
   let ctx = null;
   let enabled = false;
+  let unlocked = false; // o browser já deixa tocar?
 
   function tone(freq, start, duration, { type = 'triangle', gain = 0.15, to } = {}) {
     const t = ctx.currentTime + start;
@@ -75,41 +76,60 @@
     try { localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off'); } catch (e) { /* modo privado */ }
   }
 
-  let chosen = muted();
-
-  // Tem de ser chamado a partir de um toque, por causa da política de autoplay.
-  function set(on) {
+  // Cria o contexto de áudio (ou retoma-o). Devolve false se o browser não tiver Web Audio.
+  function start() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return false;
-    enabled = on;
-    if (on) {
-      ctx = ctx || new AudioContext();
-      ctx.resume().catch(() => {});
-    } else if (ctx) {
-      ctx.suspend();
-    }
+    ctx = ctx || new AudioContext();
+    ctx.resume().then(() => { unlocked = true; }).catch(() => {});
+    return true;
+  }
+
+  function set(on) {
+    enabled = on && start();
+    if (!enabled && ctx) ctx.suspend();
     return enabled;
   }
+
+  // Os browsers só deixam tocar som depois de um toque ou tecla em qualquer sítio da página.
+  const loadedAt = Date.now();
+  const GESTURES = ['click', 'touchend', 'keydown'];
+
+  function unlock(event) {
+    const target = event.target.closest ? event.target : document.body;
+    if (!enabled || target.closest('#sound-btn')) return;
+    GESTURES.forEach(type => document.removeEventListener(type, unlock, true));
+    const wasSilent = !unlocked;
+    start();
+    unlocked = true;
+    // a música de boas-vindas que não pôde tocar à chegada
+    const onScene = target.closest('.hit, .egg, .slot, .reward-btn');
+    if (wasSilent && !onScene && Date.now() - loadedAt > 4000) window.Sound.play('jingle');
+  }
+
+  GESTURES.forEach(type => document.addEventListener(type, unlock, true));
+
+  // Ligado por defeito; só fica desligado para quem o silenciou antes.
+  if (!muted()) set(true);
 
   window.Sound = {
     get enabled() { return enabled; },
 
     // Botão de som.
     toggle() {
-      chosen = true;
+      // ainda nada se ouviu: quem toca no botão quer ouvir, não silenciar
+      if (enabled && !unlocked) {
+        start();
+        unlocked = true;
+        return true;
+      }
       remember(!enabled);
       return set(!enabled);
     },
 
-    // Primeiro toque na cena: liga o som, a não ser que já tenha havido uma escolha.
-    autoStart() {
-      if (chosen) return false;
-      chosen = true;
-      return set(true);
-    },
-
     play(name) {
-      if (!enabled || !ctx || !effects[name] || document.hidden) return;
+      // antes do primeiro toque nada é agendado, para não tocar tudo de uma vez depois
+      if (!enabled || !unlocked || !effects[name] || document.hidden) return;
       // o telemóvel suspende o áudio ao mudar de aplicação ou bloquear o ecrã
       if (ctx.state !== 'running') ctx.resume().catch(() => {});
       effects[name]();
