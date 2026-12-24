@@ -82,7 +82,10 @@
     },
 
     play(name) {
-      if (enabled && ctx && effects[name]) effects[name]();
+      if (!enabled || !ctx || !effects[name] || document.hidden) return;
+      // o telemóvel suspende o áudio ao mudar de aplicação ou bloquear o ecrã
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      effects[name]();
     }
   };
 })();
