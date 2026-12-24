@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz Natal · Merry Christmas 🎄</title>
+  <meta name="description" content="Feliz Natal · Merry Christmas">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Feliz Natal · Merry Christmas 🎄🐟">
+  <meta property="og:description" content="🐟🎅">
+  <meta property="og:image" content="https://joaotomas991.github.io/Christmas/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14213d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button type="button" class="pill" id="sound-btn" aria-pressed="false"><span id="sound-icon" aria-hidden="true">🔇</span></button>
+    <select class="pill" id="lang-select"></select>
+  </header>
+
+  <div class="bubble-area">
+    <div class="bubble" id="bubble" aria-live="polite">
+      <span class="speaker" id="speaker"></span>
+      <span id="line"></span>
+    </div>
+  </div>
+
+  <main class="stage">
+    <button type="button" class="stage-btn" id="stage-btn">
+      <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+        <!-- luzes -->
+        <g id="lights" transform="translate(0 14)">
+          <path class="wire" d="M-800,8 Q-750,36 -700,8 T-600,8 T-500,8 T-400,8 T-300,8 T-200,8 T-100,8 T0,8 T100,8 T200,8 T300,8 T400,8 T500,8 T600,8 T700,8 T800,8 T900,8 T1000,8 T1100,8 T1200,8"/>
+          <g id="bulbs"></g>
+        </g>
+
+        <!-- janela -->
+        <g transform="translate(232 62)">
+          <rect x="-8" y="-8" width="156" height="146" rx="10" fill="#8a5a3b"/>
+          <rect width="140" height="130" rx="4" fill="#0b1630"/>
+          <circle cx="108" cy="30" r="16" fill="#fdf3c4"/>
+          <circle cx="115" cy="25" r="14" fill="#0b1630"/>
+          <g class="window-snow" fill="#fff">
+            <circle cx="14" cy="8" r="2"/><circle cx="40" cy="44" r="1.6"/><circle cx="66" cy="12" r="2.4"/>
+            <circle cx="90" cy="66" r="1.8"/><circle cx="122" cy="52" r="2"/><circle cx="28" cy="84" r="2.2"/>
+            <circle cx="56" cy="70" r="1.4"/><circle cx="104" cy="94" r="2"/><circle cx="78" cy="38" r="1.3"/>
+          </g>
+          <path d="M0,112 Q35,96 70,112 T140,108 V130 H0Z" fill="#eef4ff"/>
+          <path d="M70,0 V130 M0,65 H140" stroke="#8a5a3b" stroke-width="6"/>
+        </g>
+
+        <!-- mesa -->
+        <rect x="-1500" y="418" width="3400" height="1500" fill="#b3202a"/>
+        <rect x="-1500" y="418" width="3400" height="10" fill="#f8f1e4"/>
+        <path id="trim" stroke="#f2c14e" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" d="M-1500,444 H1900"/>
+
+        <ellipse class="prop" id="oil" cx="122" cy="421" rx="118" ry="9" fill="#e6b422" opacity=".9"/>
+
+        <!-- Baltazar -->
+        <g transform="translate(122 420)">
+          <g id="fish">
+            <g class="breath">
+              <path class="tail" d="M-14,-32 C-18,-14 -34,-8 -42,2 C-24,1 -10,-3 0,-11 C10,-3 24,1 42,2 C34,-8 18,-14 14,-32Z" fill="#d9c9a3" stroke="#6b5836" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M0,-198 C40,-198 70,-166 70,-122 C70,-82 30,-54 15,-28 L-15,-28 C-30,-54 -70,-82 -70,-122 C-70,-166 -40,-198 0,-198Z" fill="#efe3c2" stroke="#6b5836" stroke-width="3"/>
+              <path d="M0,-106 V-32 M0,-90 l-16,-10 M0,-90 l16,-10 M0,-70 l-13,-9 M0,-70 l13,-9 M0,-52 l-9,-7 M0,-52 l9,-7" stroke="#c3ac7c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <g fill="#fff">
+                <circle cx="-48" cy="-128" r="3"/><circle cx="50" cy="-112" r="2.5"/><circle cx="-36" cy="-96" r="2"/>
+                <circle cx="34" cy="-176" r="2.5"/><circle cx="-30" cy="-178" r="2"/><circle cx="44" cy="-140" r="2"/>
+                <circle cx="24" cy="-60" r="2"/><circle cx="-20" cy="-66" r="2.5"/>
+              </g>
+              <ellipse cx="-42" cy="-124" rx="10" ry="6" fill="#f2a0a0" opacity=".7"/>
+              <ellipse cx="42" cy="-124" rx="10" ry="6" fill="#f2a0a0" opacity=".7"/>
+
+              <g id="eyes">
+                <g class="blink">
+                  <circle cx="-22" cy="-148" r="18" fill="#fff" stroke="#3b2f1c" stroke-width="3"/>
+                  <circle cx="22" cy="-148" r="18" fill="#fff" stroke="#3b2f1c" stroke-width="3"/>
+                  <g id="pupils">
+                    <circle cx="-19" cy="-146" r="8" fill="#1d1710"/><circle cx="19" cy="-146" r="8" fill="#1d1710"/>
+                    <circle cx="-16" cy="-149" r="2.6" fill="#fff"/><circle cx="22" cy="-149" r="2.6" fill="#fff"/>
+                  </g>
+                </g>
+              </g>
+              <path class="prop" id="eyes-dead" d="M-30,-156 l16,16 m0,-16 l-16,16 M14,-156 l16,16 m0,-16 l-16,16" stroke="#1d1710" stroke-width="5" stroke-linecap="round"/>
+
+              <path id="mouth" d="M-18,-118 Q0,-98 18,-118" fill="none" stroke="#3b2f1c" stroke-width="4" stroke-linecap="round"/>
+              <ellipse class="prop" id="mouth-o" cx="0" cy="-112" rx="10" ry="13" fill="#5a2a22"/>
+              <path class="prop" id="tongue" d="M2,-110 q4,20 16,12 q4,-6 -4,-14Z" fill="#e8737d"/>
+
+              <path class="sweat" d="M58,-182 q10,14 0,20 q-10,-6 0,-20Z" fill="#8fd3ff"/>
+
+              <g id="hat">
+                <path d="M-32,-188 C-24,-224 8,-246 50,-222 C32,-220 28,-206 32,-188Z" fill="#d62f36" stroke="#7d1419" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="-38" y="-195" width="76" height="15" rx="7.5" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+                <circle cx="52" cy="-219" r="10" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+                <path class="prop" id="star" d="M52,-238 l5,12 13,1 -10,9 3,13 -11,-7 -11,7 3,-13 -10,-9 13,-1Z" fill="#ffd23f" stroke="#a87b00" stroke-width="2"/>
+              </g>
+
+              <g class="prop" id="tree">
+                <g fill="#1f8a4c" stroke="#0f4d2a" stroke-width="3" stroke-linejoin="round">
+                  <path d="M0,-70 L82,0 H-82Z"/><path d="M0,-96 L66,-36 H-66Z"/><path d="M0,-114 L48,-70 H-48Z"/>
+                </g>
+                <g class="baubles">
+                  <circle cx="-44" cy="-12" r="7" fill="#d62f36"/><circle cx="36" cy="-18" r="7" fill="#ffd23f"/>
+                  <circle cx="-18" cy="-46" r="6" fill="#4ea8ff"/><circle cx="30" cy="-50" r="6" fill="#d62f36"/>
+                  <circle cx="4" cy="-78" r="6" fill="#ffd23f"/><circle cx="4" cy="-22" r="7" fill="#c77dff"/>
+                </g>
+              </g>
+
+              <g id="fins" fill="#d9c9a3" stroke="#6b5836" stroke-width="3" stroke-linejoin="round">
+                <path class="fin fin-l" d="M-64,-108 C-92,-106 -104,-88 -98,-62 C-84,-66 -66,-76 -56,-90Z"/>
+                <path class="fin fin-r" d="M64,-108 C92,-106 104,-88 98,-62 C84,-66 66,-76 56,-90Z"/>
+              </g>
+
+              <g id="sign">
+                <rect x="-88" y="-86" width="176" height="46" rx="10" fill="#fffaf0" stroke="#8a5a3b" stroke-width="5"/>
+                <text id="sign-text" x="0" y="-56" text-anchor="middle" font-size="21" font-weight="800" fill="#b3202a">Feliz Natal!</text>
+                <circle cx="-88" cy="-64" r="9" fill="#d9c9a3" stroke="#6b5836" stroke-width="3"/>
+                <circle cx="88" cy="-64" r="9" fill="#d9c9a3" stroke="#6b5836" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- polvo (atrás da panela) -->
+        <g transform="translate(316 330)">
+          <g class="prop" id="octopus">
+            <ellipse cx="0" cy="-34" rx="44" ry="42" fill="#a45cc4" stroke="#56246d" stroke-width="3"/>
+            <rect x="-40" y="-30" width="80" height="44" fill="#a45cc4"/>
+            <circle cx="-15" cy="-34" r="11" fill="#fff"/><circle cx="15" cy="-34" r="11" fill="#fff"/>
+            <circle cx="-13" cy="-32" r="5" fill="#1d1710"/><circle cx="13" cy="-32" r="5" fill="#1d1710"/>
+            <path d="M-30,-52 L-6,-44 M30,-52 L6,-44" stroke="#3d1550" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-9,-13 Q0,-21 9,-13" fill="none" stroke="#3d1550" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- panela -->
+        <g transform="translate(316 320)">
+          <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55">
+            <path d="M-30,-14 q-12,-16 0,-30 q12,-14 0,-30"/>
+            <path d="M6,-18 q-12,-16 0,-30 q12,-14 0,-30"/>
+            <path d="M38,-14 q-12,-16 0,-30 q12,-14 0,-30"/>
+          </g>
+          <path d="M-66,22 h-16 M66,22 h16" stroke="#4d5561" stroke-width="12" stroke-linecap="round"/>
+          <path d="M-68,0 H68 V76 Q68,102 42,102 H-42 Q-68,102 -68,76Z" fill="#7c8798" stroke="#3c434e" stroke-width="3"/>
+          <rect x="-72" y="-6" width="144" height="14" rx="7" fill="#9aa5b5" stroke="#3c434e" stroke-width="3"/>
+          <path d="M-52,22 V76" stroke="#c4ccd8" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(316 320)">
+          <g id="lid">
+            <path d="M-70,-4 Q0,-42 70,-4Z" fill="#9aa5b5" stroke="#3c434e" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="0" cy="-27" r="9" fill="#4d5561"/>
+          </g>
+        </g>
+
+        <g class="prop" id="tentacles" fill="none" stroke="#a45cc4" stroke-width="13" stroke-linecap="round">
+          <path d="M284,318 q-22,6 -20,34 q2,18 -12,20"/>
+          <path d="M348,318 q22,6 20,34 q-2,18 12,20"/>
+        </g>
+
+        <!-- batata -->
+        <g transform="translate(122 400)">
+          <g class="prop" id="potato">
+            <ellipse rx="34" ry="24" fill="#d9a45b" stroke="#8a5f26" stroke-width="3"/>
+            <path d="M-22,-10 q10,8 2,16 M14,-16 q-4,10 8,14" fill="none" stroke="#8a5f26" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="-4" cy="10" r="2" fill="#8a5f26"/><circle cx="22" cy="6" r="2" fill="#8a5f26"/>
+          </g>
+        </g>
+
+        <!-- couve-de-bruxelas -->
+        <g transform="translate(32 428)">
+          <g class="prop" id="sprout">
+            <circle cy="-30" r="30" fill="#8fc454" stroke="#3f6b1f" stroke-width="3"/>
+            <path d="M-28,-24 Q-20,2 6,-2 M28,-24 Q22,-2 -4,0 M-22,-48 Q0,-66 22,-48" fill="none" stroke="#3f6b1f" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="-10" cy="-32" r="6" fill="#fff"/><circle cx="10" cy="-32" r="6" fill="#fff"/>
+            <circle cx="-10" cy="-31" r="3" fill="#1d1710"/><circle cx="10" cy="-31" r="3" fill="#1d1710"/>
+            <path d="M-18,-41 L-4,-45 M18,-41 L4,-45 M-9,-14 Q0,-22 9,-14" fill="none" stroke="#2c4a15" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <g id="particles"></g>
+      </svg>
+    </button>
+  </main>
+
+  <footer class="bottombar">
+    <p class="hint"><span id="hint"></span> <span class="dots" id="dots" aria-hidden="true"></span></p>
+    <div class="actions">
+      <button type="button" class="action" id="again-btn" hidden></button>
+      <button type="button" class="action primary" id="share-btn"></button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/scene.js"></script>
+</body>
+</html>
