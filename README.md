@@ -1,26 +1,44 @@
 # Christmas 🎄🐟
 
 **Baltazar, o bacalhau fugitivo**, salta da panela da consoada para te desejar um Feliz Natal,
-no idioma do teu browser. Toca nele… há um segredo. E há surpresas escondidas no cenário.
+no idioma do teu browser.
+
+**Ver o site:** <https://joaotomas991.github.io/Christmas/>
+
+Toca no Baltazar (há um segredo) e nos objetos que piscam (há surpresas).
+
+## O que tem
+
+- Português (PT e BR), inglês, espanhol, francês, italiano e alemão; nos outros idiomas, inglês.
+- Animações em SVG e sons gerados no browser, com botão para silenciar.
+- Botão de partilha e um diploma para quem encontrar tudo.
+- HTML, CSS e JavaScript, sem dependências nem build.
 
 ## Ver localmente
 
-Abre o `index.html` no browser. Não há dependências nem build.
+Abre o `index.html` no browser. Para testar um idioma: `index.html?lang=de`.
 
-## Idiomas
+## Estrutura
 
-Português (PT e BR), inglês, espanhol, francês, italiano e alemão. Qualquer outro vê a página
-em inglês. Para testar um idioma: `index.html?lang=de`.
+```
+index.html        cena em SVG, painel e janela do diploma
+css/style.css     cenário, animações e adaptação a vários ecrãs
+js/i18n.js        textos por idioma e deteção
+js/scene.js       abertura, cliques, segredo e painel
+js/bubble.js      balões de fala
+js/eggs.js        as surpresas do cenário
+js/reward.js      presente e diploma
+js/sound.js       efeitos sonoros
+js/share.js       partilha e cópia do link
+assets/og.png     imagem de pré-visualização do link
+PLANO.md          guião e decisões (contém spoilers)
+```
 
-Os textos estão em `js/i18n.js`.
+## Alterar e publicar
 
-## Publicar no GitHub Pages
+O GitHub Pages publica o que está no `main`: cada alteração que lá chega fica online passados
+um ou dois minutos.
 
-O Pages só está disponível em repositórios privados com um plano pago; no plano gratuito, o
-repositório tem de ser público (Settings → General → Change visibility).
-
-1. Juntar o trabalho ao `main`.
-2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
-3. Abrir <https://joaotomas991.github.io/Christmas/>.
-
-Se publicares noutro sítio, atualiza o endereço de `og:image` no `index.html`.
+- **Textos:** `js/i18n.js`.
+- **Novo idioma:** acrescentar um bloco em `js/i18n.js` com as mesmas chaves dos outros.
+- **Outro endereço:** atualizar `og:image` no `index.html`.

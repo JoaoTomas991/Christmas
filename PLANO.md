@@ -1,4 +1,4 @@
-# Plano de implementação: Baltazar, o bacalhau fugitivo 🐟🎅
+# Baltazar, o bacalhau fugitivo 🐟🎅: guião e decisões
 
 ## Ideia
 
@@ -74,48 +74,16 @@ e cinco quadrados, um por surpresa: tocar num quadrado por encontrar realça o o
 
 ## Estrutura
 
-```
-index.html        cena em SVG e botões
-css/style.css     cenário, animações e adaptação a telemóvel
-js/i18n.js        textos por idioma e deteção
-js/scene.js       abertura, estado dos cliques e reações
-js/sound.js       efeitos sonoros
-js/share.js       partilha e cópia do link
-assets/og.png     imagem de pré-visualização do link
-```
+A lista de ficheiros está no `README.md`. Os scripts são clássicos (sem módulos), para o
+`index.html` abrir também diretamente do disco.
 
-Os scripts são clássicos (sem módulos), para o `index.html` abrir também diretamente do disco.
+## Estado em 24/12/2026
 
-## Fases
+Publicado no GitHub Pages a partir do `main`: <https://joaotomas991.github.io/Christmas/>.
+O repositório é público.
 
-1. **Cena e Baltazar:** SVG da mesa, panela e mascote; animação de abertura e de espera.
-2. **Idiomas:** textos, deteção e seletor.
-3. **Cliques:** as seis reações e o segredo.
-4. **Extras:** sons e partilha.
-5. **Acabamentos:** telemóvel primeiro, teclado, leitor de ecrã (`aria-live`),
-   `prefers-reduced-motion` e imagem de pré-visualização.
-6. **Publicação:** README e GitHub Pages.
-
-A fase 1 e a 2 já dão uma página que se pode enviar, caso o tempo aperte.
-
-## Verificação
-
-- Playwright no Chromium com cada locale: confirma a saudação certa e o recurso ao inglês
-  numa língua não suportada.
-- Percorrer os oito cliques sem erros na consola.
-- Capturas em ecrã de telemóvel e de computador.
-- Teste manual no teu telemóvel: som e partilha dependem do aparelho.
-
-## Publicação (precisa de ti)
-
-O repositório `joaotomas991/christmas` é **privado**. O GitHub Pages em repositórios privados
-exige um plano pago. No plano gratuito há duas saídas:
-
-- tornar o repositório público (Settings → General → Change visibility), ou
-- manter o repositório privado e publicar no Netlify ou na Vercel.
-
-Depois: juntar o trabalho ao `main` e ativar em Settings → Pages → Deploy from a branch →
-`main` / `(root)`.
+Testado com Playwright no Chromium, incluindo emulação de vários telemóveis. Não há testes
+automáticos no repositório e o Safari (iPhone) não foi testado.
 
 ## Limite conhecido
 
