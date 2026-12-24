@@ -51,6 +51,11 @@ Quem encontrar as cinco recebe um presente gigante, que abre ao terceiro toque: 
 meia que faltava e um diploma de bom comportamento com os votos de Bom Natal. O diploma é
 desenhado no próprio browser (o nome não sai do aparelho) e pode ser guardado ou partilhado.
 
+## Interface
+
+Círculos amarelos a piscar mostram onde se pode tocar. O painel de baixo tem o avanço da história
+e cinco quadrados, um por surpresa: tocar num quadrado por encontrar realça o objeto na sala.
+
 ## Idiomas
 
 - Português (PT e BR), inglês, espanhol, francês, italiano e alemão.

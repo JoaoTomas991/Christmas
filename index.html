@@ -20,6 +20,7 @@
   <div class="snow" id="snow" aria-hidden="true"></div>
 
   <header class="topbar">
+    <button type="button" class="pill share" id="share-btn"><span aria-hidden="true">📤</span> <span class="share-label" id="share-label"></span></button>
     <button type="button" class="pill" id="sound-btn" aria-pressed="false"><span id="sound-icon" aria-hidden="true">🔇</span></button>
     <select class="pill" id="lang-select"></select>
   </header>
@@ -341,15 +342,41 @@
         </g>
 
         <g id="particles"></g>
+
+        <!-- círculos a piscar: mostram onde se pode tocar -->
+        <g id="markers" aria-hidden="true">
+          <g class="marker off" id="mark-fish" transform="translate(190 252)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+          <g class="marker off" id="mark-moon" transform="translate(340 92)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+          <g class="marker off" id="mark-window" transform="translate(264 164)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+          <g class="marker off" id="mark-lights" transform="translate(150 40)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+          <g class="marker off" id="mark-stocking" transform="translate(52 132)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+          <g class="marker off" id="mark-table" transform="translate(206 456)"><circle class="ping" r="13"/><circle class="core" r="7"/></g>
+        </g>
     </svg>
   </main>
 
   <footer class="bottombar">
-    <p class="hint"><span id="hint"></span> <span class="dots" id="dots" aria-hidden="true"></span></p>
-    <p><button type="button" class="eggs-count" id="eggs-count" disabled></button></p>
-    <div class="actions">
-      <button type="button" class="action" id="again-btn" hidden></button>
-      <button type="button" class="action primary" id="share-btn"></button>
+    <div class="panel">
+      <div class="story">
+        <span class="story-icon" aria-hidden="true">🐟</span>
+        <p class="hint" id="hint"></p>
+        <button type="button" class="again" id="again-btn" hidden></button>
+        <span class="progress" id="dots" role="img"></span>
+      </div>
+      <div class="hunt">
+        <div class="hunt-text">
+          <p class="hunt-title"><span aria-hidden="true">🎁</span> <span id="eggs-title"></span> <strong id="eggs-num"></strong></p>
+          <p class="hunt-note" id="eggs-note"></p>
+          <button type="button" class="reward-btn" id="reward-btn" hidden></button>
+        </div>
+        <ul class="slots">
+          <li><button type="button" class="slot" data-slot="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3a9 9 0 1 0 7 14A8 8 0 0 1 14 3Z" fill="currentColor"/></svg><span></span></button></li>
+          <li><button type="button" class="slot" data-slot="window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4Z M12 4v16 M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span></span></button></li>
+          <li><button type="button" class="slot" data-slot="lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11Z M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></li>
+          <li><button type="button" class="slot" data-slot="stocking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h8v6l-5 6a4 4 0 0 1-6-5l3-3Z" fill="currentColor"/><path d="M9 3h8v3H9Z" fill="currentColor"/></svg><span></span></button></li>
+          <li><button type="button" class="slot" data-slot="table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18 M6 8v12 M18 8v12 M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button></li>
+        </ul>
+      </div>
     </div>
     <p class="toast" id="toast" role="status"></p>
   </footer>

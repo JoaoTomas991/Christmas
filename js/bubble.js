@@ -43,13 +43,16 @@
     const viewHeight = window.innerHeight;
     const maxLeft = viewWidth - width - 8;
     const head = toScreen(anchor.x, anchor.y);
+    // o balão não deve tapar os botões de cima (a etiqueta sobressai 14px)
+    const bar = document.querySelector('.topbar');
+    const safeTop = getComputedStyle(bar).position === 'absolute' ? 6 : bar.getBoundingClientRect().bottom + 16;
 
     let side = 'above';
     let left = clamp(head.x - width / 2, 8, maxLeft);
     let top = head.y - height - GAP;
 
     // Sem espaço por cima (ecrã baixo): o balão passa para o lado.
-    if (side === 'above' && top < 6) {
+    if (side === 'above' && top < safeTop) {
       const middle = toScreen(anchor.x, anchor.mid);
       const offset = anchor.half * matrix.a + GAP;
       if (middle.x + offset <= maxLeft) {
@@ -59,7 +62,7 @@
         side = 'left';
         left = middle.x - offset - width;
       }
-      top = side === 'above' ? 6 : clamp(middle.y - height / 2, 6, viewHeight - height - 6);
+      top = side === 'above' ? safeTop : clamp(middle.y - height / 2, 16, viewHeight - height - 6);
       bubble.style.setProperty('--tail-y', `${clamp(middle.y - top, 22, height - 22)}px`);
     }
 
@@ -91,7 +94,7 @@
     }
     clearTimeout(fadeTimer);
     // desaparece depois do tempo de leitura, para não tapar o cenário
-    fadeTimer = setTimeout(hide, 4500 + line.length * 60);
+    fadeTimer = setTimeout(hide, 5500 + line.length * 65);
   }
 
   window.addEventListener('resize', place);

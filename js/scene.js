@@ -100,12 +100,44 @@
   function renderHint() {
     const s = t();
     $('hint').textContent = finale ? s.hintDone : clicks >= 3 ? s.hintSecret : s.hint;
-    $('dots').textContent = '●'.repeat(clicks) + '○'.repeat(TOTAL_CLICKS - clicks);
+    [...$('dots').children].forEach((step, i) => step.classList.toggle('done', i < clicks));
+    $('dots').setAttribute('aria-label', `${clicks}/${TOTAL_CLICKS}`);
+
     const all = found.size === Eggs.names.length;
-    const count = $('eggs-count');
-    count.disabled = !all;
-    if (!all) count.textContent = `🎁 ${s.eggs}: ${found.size}/${Eggs.names.length}`;
-    else count.textContent = Reward.state === 'opened' ? `📜 ${s.diplomaBtn}` : `🎁 ${s.giftBtn}`;
+    $('eggs-title').textContent = s.eggsTitle;
+    $('eggs-num').textContent = `${found.size}/${Eggs.names.length}`;
+    $('eggs-note').textContent = s.eggsNote;
+    $('eggs-note').hidden = all;
+    $('reward-btn').hidden = !all;
+    $('reward-btn').textContent = Reward.state === 'opened' ? `📜 ${s.diplomaBtn}` : `🎁 ${s.giftBtn}`;
+    document.querySelectorAll('[data-slot]').forEach(slot => {
+      const name = slot.dataset.slot;
+      const label = s[`egg${name[0].toUpperCase()}${name.slice(1)}`];
+      slot.classList.toggle('found', found.has(name));
+      slot.querySelector('span').textContent = label;
+      slot.setAttribute('aria-label', found.has(name) ? `${label} ✓` : label);
+    });
+    renderMarkers();
+  }
+
+  // Círculos a piscar sobre o que ainda falta experimentar.
+  function renderMarkers() {
+    const hidden = introRunning || finale;
+    $('mark-fish').classList.toggle('off', hidden || clicks > 0);
+    Eggs.names.forEach(name => $(`mark-${name}`).classList.toggle('off', hidden || found.has(name)));
+  }
+
+  // Toque num quadrado do painel: mostra onde fica, ou repete a surpresa já encontrada.
+  function pickSlot(name) {
+    if (found.has(name)) {
+      openEgg(name);
+      return;
+    }
+    const marker = $(`mark-${name}`);
+    Bubble.hide();
+    clearTimeout(eggLineTimer);
+    marker.classList.add('flash');
+    setTimeout(() => marker.classList.remove('flash'), 2500);
   }
 
   // Reduz a letra até o texto caber. Só mede elementos visíveis.
@@ -133,7 +165,8 @@
     document.title = s.title;
     $('sign-text').textContent = s.sign;
     $('sack-text').textContent = s.sack;
-    $('share-btn').textContent = s.share;
+    $('share-label').textContent = s.share;
+    $('share-btn').setAttribute('aria-label', s.share);
     $('again-btn').textContent = s.again;
     $('lang-select').value = lang;
     $('lang-select').setAttribute('aria-label', s.language);
@@ -248,15 +281,16 @@
     finale = false;
     busy = true;
     $('again-btn').hidden = true;
+    introRunning = !reducedMotion.matches;
     renderHint();
 
     if (reducedMotion.matches) {
       say('hello');
       busy = false;
+      suggestSurprises(6000);
       return;
     }
 
-    introRunning = true;
     say('intro', { at: 'pot' });
     setVisible('sign', false);
     Sound.play('blub');
@@ -288,6 +322,15 @@
       Sound.play('jingle');
       introRunning = false;
       busy = false;
+      renderMarkers();
+      suggestSurprises(6500);
+    });
+  }
+
+  // Se ainda ninguém tocou em nada, o Baltazar explica o que fazer.
+  function suggestSurprises(delay) {
+    later(delay, () => {
+      if (!clicks && !found.size) say('tip');
     });
   }
 
@@ -484,9 +527,22 @@
     Sound.play(who === 'santa' ? 'hoho' : 'pop');
   }
 
+  function discover(name, delay) {
+    const isNew = !found.has(name);
+    found.add(name);
+    renderHint();
+    // o presente cai depois de a última surpresa ser vista e comentada
+    if (isNew && found.size === Eggs.names.length) Reward.schedule(delay + 3500);
+  }
+
   function openEgg(name) {
     if (introRunning) return;
-    if ((name === 'window' || name === 'moon') && catchSled()) return;
+    // apanhar o trenó também conta como a surpresa da janela
+    if (name === 'window' && catchSled()) {
+      clearTimeout(eggLineTimer);
+      discover(name, 0);
+      return;
+    }
 
     const egg = Eggs.open(name);
     Sound.play(egg.sound);
@@ -494,12 +550,7 @@
     Bubble.hide();
     clearTimeout(eggLineTimer);
     eggLineTimer = setTimeout(() => say(egg.line, { who: egg.who }), egg.delay);
-
-    const isNew = !found.has(name);
-    found.add(name);
-    renderHint();
-    // o presente cai depois de a última surpresa ser vista e comentada
-    if (isNew && found.size === Eggs.names.length) Reward.schedule(egg.delay + 3500);
+    discover(name, egg.delay);
   }
 
   // Clique, toque ou teclado (Enter e espaço) numa personagem ou surpresa.
@@ -547,7 +598,11 @@
 
   onActivate($('fish'), poke);
   onActivate($('gift'), tapGift);
-  $('eggs-count').addEventListener('click', tapGift);
+  $('reward-btn').addEventListener('click', tapGift);
+  document.querySelectorAll('[data-slot]').forEach(slot => slot.addEventListener('click', () => {
+    if (Sound.autoStart()) renderSound();
+    pickSlot(slot.dataset.slot);
+  }));
   onActivate($('santa'), () => tapCharacter('santa'));
   onActivate($('sprout'), () => tapCharacter('sprout'));
   onActivate($('octopus'), () => tapCharacter('octopus'));
@@ -584,6 +639,7 @@
     stopSnow: () => { if (!finale) stopSnow(); },
     changed: renderHint
   });
+  for (let i = 0; i < TOTAL_CLICKS; i++) $('dots').appendChild(document.createElement('span'));
   buildBulbs();
   fillLanguages();
   applyLanguage();
