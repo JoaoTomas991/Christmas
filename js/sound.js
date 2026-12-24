@@ -56,6 +56,8 @@
     tada: () => melody([[C, 0, .15], [E, .14, .15], [G, .28, .15], [1046.5, .42, .5]]),
     slide: () => { tone(1200, 0, .9, { type: 'sine', to: 250 }); tone(250, .9, .7, { type: 'sine', to: 900 }); },
     sad: () => melody([[392, 0, .3], [370, .32, .3], [349, .64, .3], [330, .96, .8]], { type: 'sawtooth', gain: .06 }),
+    hoho: () => [0, .28, .56].forEach(s => tone(190, s, .22, { type: 'sawtooth', to: 130, gain: .12 })),
+    bells: () => [0, .16, .32, .48, .64, .8].forEach(s => { tone(2093, s, .09, { gain: .04 }); tone(2637, s + .03, .09, { gain: .03 }); }),
     fanfare: () => {
       melody([[C, 0, .2], [C, .22, .12], [C, .36, .2], [G, .6, .4], [E, 1.05, .2], [G, 1.3, .7]], { type: 'square', gain: .07 });
       effects.jingle();

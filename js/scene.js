@@ -7,7 +7,7 @@
 
   const $ = id => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const TOTAL_CLICKS = 7;
+  const TOTAL_CLICKS = 8;
   const LID_ON_TABLE = 'translate(30px, 102px) rotate(10deg) scale(0.7, 0.7)';
 
   let lang = detect();
@@ -17,6 +17,8 @@
   let speech = { who: 'baltazar', key: 'intro' };
   let timers = [];
   let animations = [];
+  let sledTimer = null;
+  let sledFlight = null;
 
   const t = () => STRINGS[lang];
 
@@ -53,8 +55,9 @@
   function resetPose() {
     animations.forEach(a => a.cancel());
     animations = [];
-    hide('oil', 'eyes-dead', 'mouth-o', 'tongue', 'star', 'tree', 'potato', 'sprout', 'octopus', 'tentacles');
+    hide('oil', 'eyes-dead', 'mouth-o', 'tongue', 'star', 'tree', 'potato', 'sprout', 'octopus', 'tentacles', 'sack', 'santa');
     ['eyes', 'mouth', 'sign'].forEach(id => setVisible(id, true));
+    fitSign();
     // depois da abertura a tampa fica pousada na mesa
     $('lid').style.transform = LID_ON_TABLE;
   }
@@ -89,12 +92,16 @@
     $('dots').textContent = '●'.repeat(clicks) + '○'.repeat(TOTAL_CLICKS - clicks);
   }
 
-  function fitSign() {
-    const text = $('sign-text');
-    text.setAttribute('font-size', '21');
+  // Reduz a letra até o texto caber. Só mede elementos visíveis.
+  function fitText(id, size, max) {
+    const text = $(id);
+    text.setAttribute('font-size', String(size));
     const width = text.getComputedTextLength();
-    if (width > 150) text.setAttribute('font-size', (21 * 150 / width).toFixed(1));
+    if (width > max) text.setAttribute('font-size', (size * max / width).toFixed(1));
   }
+
+  function fitSign() { fitText('sign-text', 21, 150); }
+  function fitSack() { fitText('sack-text', 20, 104); }
 
   function renderSound() {
     const label = Sound.enabled ? t().soundOff : t().soundOn;
@@ -109,6 +116,7 @@
     document.documentElement.lang = lang;
     document.title = s.title;
     $('sign-text').textContent = s.sign;
+    $('sack-text').textContent = s.sack;
     $('share-btn').textContent = s.share;
     $('again-btn').textContent = s.again;
     $('lang-select').value = lang;
@@ -119,6 +127,7 @@
     renderHint();
     renderSound();
     fitSign();
+    fitSack();
   }
 
   // ---------- partículas e neve ----------
@@ -162,6 +171,46 @@
     $('snow').textContent = '';
   }
 
+  // ---------- trenó na janela ----------
+
+  function stopSled() {
+    clearTimeout(sledTimer);
+    if (sledFlight) sledFlight.cancel();
+    sledFlight = null;
+    hide('sled');
+  }
+
+  function scheduleSled(delay) {
+    clearTimeout(sledTimer);
+    if (!reducedMotion.matches) sledTimer = setTimeout(flySled, delay);
+  }
+
+  function flySled() {
+    if (document.hidden) {
+      scheduleSled(3000);
+      return;
+    }
+    show('sled');
+    Sound.play('bells');
+    sledFlight = $('sled').animate(
+      frames([[0, pose(-95, 62)], [.35, pose(0, 34, -6)], [.65, pose(55, 42, 2)], [1, pose(150, 14, -10)]]),
+      { duration: 4500, fill: 'both' }
+    );
+    sledFlight.onfinish = () => {
+      stopSled();
+      scheduleSled(9000 + Math.random() * 8000);
+    };
+  }
+
+  // Devolve true se o toque apanhou o Pai Natal a passar.
+  function catchSled(event) {
+    if (!sledFlight || !event.target.closest('#window')) return false;
+    say('santaSeen', { who: 'santa' });
+    Sound.play('hoho');
+    sledFlight.playbackRate = 3;
+    return true;
+  }
+
   // ---------- abertura ----------
 
   function intro() {
@@ -169,6 +218,8 @@
     timers = [];
     resetPose();
     stopSnow();
+    stopSled();
+    scheduleSled(7500);
     document.body.classList.remove('party');
     clicks = 0;
     finale = false;
@@ -288,9 +339,35 @@
       animate('pupils', frames([[0, pose(0, 0)], [.15, pose(-8, 4)], [.9, pose(-8, 4)], [1, pose(0, 0)]]), { duration: 3200 });
       animate('fish', frames([[0, pose(0, 0)], [.2, pose(14, 0, 5)], [.85, pose(14, 0, 5)], [1, pose(0, 0)]]), { duration: 3200 });
       return 3200;
+    },
+
+    // O Pai Natal chega esfomeado. A pose mantém-se até ao toque seguinte.
+    function hungrySanta() {
+      stopSled();
+      show('santa');
+      say('santaHungry', { who: 'santa' });
+      Sound.play('hoho');
+      animate('santa', frames([
+        [0, pose(160, 0)], [.2, pose(120, -8, -6)], [.4, pose(80, 0, 6)], [.6, pose(45, -8, -6)],
+        [.8, pose(15, 0, 4)], [1, pose(0, 0)]
+      ]), { duration: 1500 });
+      animate('pupils', frames([[0, pose(0, 0)], [.3, pose(8, 0)], [1, pose(8, 0)]]), { duration: 1500 });
+      animate('fish', frames([
+        [0, pose(0, 0)], [.2, pose(-8, 0, -4)], [.4, pose(4, 0, 3)], [.6, pose(-8, 0, -4)], [.8, pose(4, 0, 3)], [1, pose(0, 0)]
+      ]), { duration: 900, delay: 1000 });
+      later(2400, () => {
+        show('sack');
+        fitSack();
+        setVisible('sign', false);
+        say('sackLine');
+        Sound.play('pop');
+        animate('sack', frames([[0, pose(0, 0, 0, .1)], [.7, pose(0, 0, 0, 1.12)], [1, pose(0, 0)]]), { duration: 450 });
+      });
+      return 3400;
     }
   ];
 
+  // quem diz cada piada; a última reação trata das suas próprias falas
   const speakers = ['baltazar', 'baltazar', 'baltazar', 'baltazar', 'baltazar', 'sprout'];
 
   // ---------- segredo ----------
@@ -305,18 +382,34 @@
     Sound.play('fanfare');
     startSnow();
 
+    stopSled();
+    show('santa');
     animate('octopus', frames([[0, pose(0, 90)], [.7, pose(0, -14)], [1, pose(0, 0)]]), { duration: 900 });
-    animate('potato', frames([[0, pose(112, 0)], [.5, pose(112, -30, 180)], [1, pose(112, 0, 360)]]),
-      { duration: 900, iterations: Infinity, fill: 'none' });
-    animate('sprout', frames([[0, pose(0, 0)], [.5, pose(0, -14, 14)], [1, pose(0, 0)]]),
-      { duration: 620, iterations: Infinity, fill: 'none' });
-    animate('fish', frames([
-      [0, pose(0, 0)], [.25, pose(-22, -26, -12)], [.5, pose(0, 0)], [.75, pose(22, -26, 12)], [1, pose(0, 0)]
-    ]), { duration: 1100, iterations: Infinity, fill: 'none' });
+
+    // posições base, que também servem quando há movimento reduzido
+    const hold = (id, transform) => animate(id, [{ transform }, { transform }], { duration: 1 });
+    const loop = (id, list, duration, delay = 0) =>
+      animate(id, frames(list), { duration, delay, iterations: Infinity, fill: 'none' });
+    const fish = (x, y, r) => pose(x - 40, y, r, .8);
+    const santa = (x, y, r) => pose(x - 98, y, r, .72);
+
+    hold('fish', fish(0, 0, 0));
+    hold('potato', pose(190, 0));
+    animate('santa', frames([[0, santa(0, -420, 0)], [.75, santa(0, 8, 0)], [1, santa(0, 0, 0)]]), { duration: 900 });
+
+    loop('potato', [[0, pose(190, 0)], [.5, pose(190, -30, 180)], [1, pose(190, 0, 360)]], 900);
+    hold('sprout', pose(0, 20, 0, .7));
+    loop('sprout', [[0, pose(0, 20, 0, .7)], [.5, pose(0, 6, 14, .7)], [1, pose(0, 20, 0, .7)]], 620);
+    loop('fish', [[0, fish(0, 0, 0)], [.25, fish(-14, -26, -12)], [.5, fish(0, 0, 0)], [.75, fish(14, -26, 12)], [1, fish(0, 0, 0)]], 1100);
+    loop('santa', [[0, santa(0, 0, 0)], [.25, santa(8, -22, 9)], [.5, santa(0, 0, 0)], [.75, santa(-8, -22, -9)], [1, santa(0, 0, 0)]], 1100, 900);
 
     later(3200, () => {
       say('reply', { who: 'octopus' });
       Sound.play('sad');
+    });
+    later(6200, () => {
+      say('santaJoin', { who: 'santa' });
+      Sound.play('hoho');
     });
     later(4200, () => {
       $('again-btn').hidden = false;
@@ -341,10 +434,11 @@
     }
 
     const index = clicks - 1;
-    say('reaction', { who: speakers[index], index });
+    const isSanta = index === speakers.length;
+    if (!isSanta) say('reaction', { who: speakers[index], index });
     const duration = reactions[index]();
     later(duration, () => {
-      resetPose();
+      if (!isSanta) resetPose();
       busy = false;
     });
   }
@@ -378,7 +472,9 @@
     });
   }
 
-  $('stage-btn').addEventListener('click', poke);
+  $('stage-btn').addEventListener('click', event => {
+    if (!catchSled(event)) poke();
+  });
   $('again-btn').addEventListener('click', intro);
 
   $('lang-select').addEventListener('change', event => {

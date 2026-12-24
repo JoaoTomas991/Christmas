@@ -156,6 +156,9 @@ button, select { font: inherit; cursor: pointer; }
 .prop { display: none; }
 .prop.show { display: inline; }
 
+#window { cursor: pointer; }
+.fork { animation: fork 1.1s ease-in-out infinite; transform-origin: 40px -110px; }
+
 .wire { fill: none; stroke: #1c5c3a; stroke-width: 3; }
 .bulb { animation: twinkle 1.6s ease-in-out infinite; }
 .party .bulb { animation-duration: .35s; }
@@ -183,6 +186,7 @@ button, select { font: inherit; cursor: pointer; }
 }
 
 @keyframes pop { from { transform: scale(.85); } 60% { transform: scale(1.04); } }
+@keyframes fork { 50% { transform: rotate(9deg); } }
 @keyframes twinkle { 50% { opacity: .35; } }
 @keyframes breath { 50% { transform: scale(1.02, .98); } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }

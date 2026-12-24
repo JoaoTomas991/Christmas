@@ -33,8 +33,11 @@ treme, o Baltazar espreita, olha para os dois lados, salta cá para fora e levan
 5. Faz-se de morto ("sou só decoração").
 6. Uma couve-de-bruxelas queixa-se de que ninguém clica nela.
 
-**Segredo (7.º clique):** o Baltazar negoceia a sua liberdade: "Este ano come-se polvo!"
-Um polvo indignado aparece, a neve cai dentro da sala e toda a mesa dança. Depois há um botão
+**7.º clique:** o Pai Natal chega esfomeado, de garfo na mão, e o Baltazar finge ser o saco das
+prendas. Entre cliques, o trenó passa na janela e pode ser apanhado.
+
+**Segredo (8.º clique):** o Baltazar negoceia a sua liberdade: "Este ano come-se polvo!"
+Um polvo indignado aparece, o Pai Natal junta-se à dança, a neve cai dentro da sala e toda a mesa dança. Depois há um botão
 para recomeçar.
 
 ## Idiomas
@@ -83,7 +86,7 @@ A fase 1 e a 2 já dão uma página que se pode enviar, caso o tempo aperte.
 
 - Playwright no Chromium com cada locale: confirma a saudação certa e o recurso ao inglês
   numa língua não suportada.
-- Percorrer os sete cliques sem erros na consola.
+- Percorrer os oito cliques sem erros na consola.
 - Capturas em ecrã de telemóvel e de computador.
 - Teste manual no teu telemóvel: som e partilha dependem do aparelho.
 
