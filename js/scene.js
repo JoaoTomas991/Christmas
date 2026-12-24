@@ -4,6 +4,7 @@
 
   const { STRINGS, detect, remember } = window.I18N;
   const Sound = window.Sound;
+  const { Bubble, Eggs } = window;
 
   const $ = id => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,6 +20,10 @@
   let animations = [];
   let sledTimer = null;
   let sledFlight = null;
+  let introRunning = false;
+  let eggSnowTimer = null;
+  let eggLineTimer = null;
+  const found = new Set();
 
   const t = () => STRINGS[lang];
 
@@ -69,20 +74,27 @@
     return speech.key === 'reaction' ? s.reactions[speech.index] : s[speech.key];
   }
 
-  function renderSpeech(pop) {
-    const bubble = $('bubble');
-    bubble.dataset.who = speech.who;
-    $('speaker').textContent = speech.who === 'baltazar' ? 'Baltazar' : t()[speech.who];
-    $('line').textContent = currentLine();
-    if (pop) {
-      bubble.classList.remove('pop');
-      void bubble.offsetWidth; // reinicia a animação
-      bubble.classList.add('pop');
-    }
+  // Onde ancorar o balão quando não se indica outro sítio.
+  function anchorFor(who) {
+    if (who === 'baltazar') return finale ? 'finaleFish' : 'fish';
+    if (who === 'santa') return finale ? 'finaleSanta' : 'santa';
+    if (who === 'snowman') return 'window';
+    return who;
   }
 
-  function say(key, { who = 'baltazar', index } = {}) {
-    speech = { who, key, index };
+  function renderSpeech(pop) {
+    const { who, at } = speech;
+    Bubble.show({
+      who,
+      at: at || anchorFor(who),
+      name: who === 'baltazar' ? 'Baltazar' : t()[who],
+      line: currentLine(),
+      pop
+    });
+  }
+
+  function say(key, { who = 'baltazar', index, at } = {}) {
+    speech = { who, key, index, at };
     renderSpeech(true);
   }
 
@@ -90,6 +102,7 @@
     const s = t();
     $('hint').textContent = finale ? s.hintDone : clicks >= 3 ? s.hintSecret : s.hint;
     $('dots').textContent = '●'.repeat(clicks) + '○'.repeat(TOTAL_CLICKS - clicks);
+    $('eggs-count').textContent = `🎁 ${s.eggs}: ${found.size}/${Eggs.names.length}`;
   }
 
   // Reduz a letra até o texto caber. Só mede elementos visíveis.
@@ -121,7 +134,12 @@
     $('again-btn').textContent = s.again;
     $('lang-select').value = lang;
     $('lang-select').setAttribute('aria-label', s.language);
-    $('stage-btn').setAttribute('aria-label', s.hint);
+    const labels = {
+      fish: s.hint, santa: s.santa, sprout: s.sprout, octopus: s.octopus,
+      'egg-moon': s.eggMoon, 'egg-window': s.eggWindow, 'egg-lights': s.eggLights,
+      stocking: s.eggStocking, 'egg-table': s.eggTable
+    };
+    Object.entries(labels).forEach(([id, label]) => $(id).setAttribute('aria-label', label));
     $('toast').textContent = '';
     renderSpeech(false);
     renderHint();
@@ -202,10 +220,10 @@
     };
   }
 
-  // Devolve true se o toque apanhou o Pai Natal a passar.
-  function catchSled(event) {
-    if (!sledFlight || !event.target.closest('#window')) return false;
-    say('santaSeen', { who: 'santa' });
+  // Devolve true se o toque na janela apanhou o Pai Natal a passar.
+  function catchSled() {
+    if (!sledFlight) return false;
+    say('santaSeen', { who: 'santa', at: 'window' });
     Sound.play('hoho');
     sledFlight.playbackRate = 3;
     return true;
@@ -216,6 +234,9 @@
   function intro() {
     timers.forEach(clearTimeout);
     timers = [];
+    clearTimeout(eggSnowTimer);
+    clearTimeout(eggLineTimer);
+    introRunning = false;
     resetPose();
     stopSnow();
     stopSled();
@@ -233,7 +254,8 @@
       return;
     }
 
-    say('intro');
+    introRunning = true;
+    say('intro', { at: 'pot' });
     setVisible('sign', false);
     Sound.play('blub');
 
@@ -262,6 +284,7 @@
       animate('sign', frames([[0, pose(0, 40, 0, .2)], [.7, pose(0, -6, 0, 1.08)], [1, pose(0, 0)]]), { duration: 450 });
       say('hello');
       Sound.play('jingle');
+      introRunning = false;
       busy = false;
     });
   }
@@ -284,6 +307,7 @@
     },
 
     function potato() {
+      say('reaction', { index: 1, at: 'duck' });
       show('potato');
       setVisible('sign', false);
       Sound.play('pop');
@@ -321,6 +345,7 @@
     },
 
     function playDead() {
+      say('reaction', { index: 4, at: 'lying' });
       setVisible('eyes', false);
       setVisible('mouth', false);
       setVisible('sign', false);
@@ -425,6 +450,7 @@
     }
     busy = true;
     clicks++;
+    clearTimeout(eggLineTimer);
     resetPose();
     renderHint();
 
@@ -440,6 +466,51 @@
     later(duration, () => {
       if (!isSanta) resetPose();
       busy = false;
+    });
+  }
+
+  // ---------- as outras personagens e as surpresas ----------
+
+  function tapCharacter(who) {
+    clearTimeout(eggLineTimer);
+    say(`${who}Poke`, { who });
+    Sound.play(who === 'santa' ? 'hoho' : 'pop');
+  }
+
+  function openEgg(name) {
+    if (introRunning) return;
+    if ((name === 'window' || name === 'moon') && catchSled()) return;
+
+    const egg = Eggs.open(name);
+    Sound.play(egg.sound);
+    // o balão espera um pouco, para não tapar a surpresa
+    Bubble.hide();
+    clearTimeout(eggLineTimer);
+    eggLineTimer = setTimeout(() => say(egg.line, { who: egg.who }), egg.delay);
+
+    const isNew = !found.has(name);
+    found.add(name);
+    renderHint();
+    if (isNew && found.size === Eggs.names.length) celebrate(egg.delay);
+  }
+
+  function celebrate(delay) {
+    clearTimeout(eggSnowTimer);
+    eggSnowTimer = setTimeout(() => {
+      say('allFound');
+      Sound.play('tada');
+      startSnow();
+      eggSnowTimer = setTimeout(() => { if (!finale) stopSnow(); }, 8000);
+    }, delay + 4000);
+  }
+
+  // Clique, toque ou teclado (Enter e espaço).
+  function onActivate(element, handler) {
+    element.addEventListener('click', handler);
+    element.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      handler();
     });
   }
 
@@ -472,9 +543,12 @@
     });
   }
 
-  $('stage-btn').addEventListener('click', event => {
-    if (!catchSled(event)) poke();
-  });
+  onActivate($('fish'), poke);
+  onActivate($('santa'), () => tapCharacter('santa'));
+  onActivate($('sprout'), () => tapCharacter('sprout'));
+  onActivate($('octopus'), () => tapCharacter('octopus'));
+  $('tentacles').addEventListener('click', () => tapCharacter('octopus'));
+  document.querySelectorAll('[data-egg]').forEach(el => onActivate(el, () => openEgg(el.dataset.egg)));
   $('again-btn').addEventListener('click', intro);
 
   $('lang-select').addEventListener('change', event => {

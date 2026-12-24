@@ -24,20 +24,18 @@
     <select class="pill" id="lang-select"></select>
   </header>
 
-  <div class="bubble-area">
-    <div class="bubble" id="bubble" aria-live="polite">
-      <span class="speaker" id="speaker"></span>
-      <span id="line"></span>
-    </div>
+  <div class="bubble away" id="bubble" data-who="baltazar" data-side="above" aria-live="polite">
+    <span class="tag"><span id="speaker-icon" aria-hidden="true"></span> <span id="speaker"></span></span>
+    <span id="line"></span>
   </div>
 
   <main class="stage">
-    <button type="button" class="stage-btn" id="stage-btn">
-      <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <svg id="scene" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet">
         <!-- luzes -->
         <g id="lights" transform="translate(0 14)">
           <path class="wire" d="M-800,8 Q-750,36 -700,8 T-600,8 T-500,8 T-400,8 T-300,8 T-200,8 T-100,8 T0,8 T100,8 T200,8 T300,8 T400,8 T500,8 T600,8 T700,8 T800,8 T900,8 T1000,8 T1100,8 T1200,8"/>
           <g id="bulbs"></g>
+          <rect class="egg" id="egg-lights" data-egg="lights" x="-800" y="-14" width="2000" height="50" fill="transparent" role="button" tabindex="0"/>
         </g>
 
         <!-- janela -->
@@ -53,6 +51,39 @@
             <circle cx="56" cy="70" r="1.4"/><circle cx="104" cy="94" r="2"/><circle cx="78" cy="38" r="1.3"/>
           </g>
           <path d="M0,112 Q35,96 70,112 T140,108 V130 H0Z" fill="#eef4ff"/>
+          <g clip-path="url(#window-clip)">
+            <g class="prop" id="comet">
+              <path d="M8,0 L44,-14" stroke="#ffe27a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+              <path d="M0,-9 L2.5,-2.5 9,0 2.5,2.5 0,9 -2.5,2.5 -9,0 -2.5,-2.5Z" fill="#ffe27a"/>
+            </g>
+            <g class="prop" id="kings" fill="#c98f4e">
+              <g id="camel">
+                <ellipse cx="18" cy="104" rx="14" ry="7"/>
+                <circle cx="17" cy="97" r="5.5"/>
+                <path d="M7,103 Q0,100 1,90" fill="none" stroke="#c98f4e" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="0" cy="89" r="4"/>
+                <path d="M10,108 v11 M16,109 v10 M22,109 v10 M28,107 v11" stroke="#c98f4e" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M20,96 l4,-14 6,13Z" fill="#7b2f9e"/>
+                <circle cx="24" cy="80" r="4" fill="#f3c9a5"/>
+                <path d="M19,77 l1,-7 4,4 4,-4 1,7Z" fill="#ffd23f"/>
+              </g>
+              <use href="#camel" x="40"/>
+              <use href="#camel" x="80"/>
+            </g>
+          </g>
+          <g clip-path="url(#window-clip)">
+            <g class="prop" id="snowman">
+              <circle cx="56" cy="122" r="28" fill="#fff" stroke="#b9c6dd" stroke-width="2"/>
+              <circle cx="56" cy="84" r="20" fill="#fff" stroke="#b9c6dd" stroke-width="2"/>
+              <path d="M39,97 q17,9 34,0" fill="none" stroke="#d62f36" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="49" cy="79" r="3" fill="#1d1710"/><circle cx="63" cy="79" r="3" fill="#1d1710"/>
+              <path d="M56,84 l18,4 -18,3Z" fill="#f28c28"/>
+              <path d="M40,66 h32 M46,66 v-16 h20 v16" fill="#22242b" stroke="#22242b" stroke-width="5" stroke-linejoin="round"/>
+              <g id="snowman-arm" style="transform-origin: 74px 108px">
+                <path d="M74,108 l26,-18 m-9,6 l1,-11 m-1,11 l11,1" fill="none" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
           <g clip-path="url(#window-clip)">
             <g class="prop" id="sled">
               <!-- rena -->
@@ -75,18 +106,62 @@
             </g>
           </g>
           <path d="M70,0 V130 M0,65 H140" stroke="#8a5a3b" stroke-width="6"/>
+          <rect class="egg" id="egg-window" data-egg="window" y="0" width="140" height="130" fill="transparent" role="button" tabindex="0"/>
+          <circle class="egg" id="egg-moon" data-egg="moon" cx="108" cy="30" r="24" fill="transparent" role="button" tabindex="0"/>
+        </g>
+
+        <!-- meia de Natal -->
+        <g transform="translate(52 92)">
+          <circle cy="-6" r="3.5" fill="#f2c14e"/>
+          <g id="stocking" class="egg" data-egg="stocking" role="button" tabindex="0">
+            <g class="prop" id="goodies">
+              <path d="M-12,8 V-22 q0,-11 10,-11 q9,0 9,9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M-12,8 V-22 q0,-11 10,-11 q9,0 9,9" fill="none" stroke="#d62f36" stroke-width="7" stroke-dasharray="6 7"/>
+              <rect x="0" y="-18" width="20" height="22" rx="2" fill="#4ea8ff" stroke="#1f5f9e" stroke-width="2"/>
+              <path d="M10,-18 V4 M10,-18 q-10,-10 -2,-10 t2,10 q10,-10 2,-10" fill="none" stroke="#ffd23f" stroke-width="3"/>
+            </g>
+            <path d="M-19,6 H19 V42 Q19,66 -4,68 L-24,69 Q-36,68 -34,55 Q-32,46 -19,44Z" fill="#d62f36" stroke="#7d1419" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="-23" y="0" width="46" height="14" rx="7" fill="#fff" stroke="#c9c9c9" stroke-width="2"/>
+            <path d="M-33,54 q8,0 9,14 M19,38 q-13,1 -13,14" fill="none" stroke="#2f7d4a" stroke-width="5"/>
+          </g>
+        </g>
+
+        <!-- sinos (surpresa das luzes) -->
+        <g transform="translate(176 34)">
+          <g class="prop" id="jingle-bells">
+            <g id="bell-a"><path d="M0,0 L-18,22 M-31,44 Q-28,20 -18,22 Q-8,20 -5,44Z" fill="#f2c14e" stroke="#a87b00" stroke-width="3" stroke-linejoin="round"/><circle cx="-18" cy="48" r="4" fill="#a87b00"/></g>
+            <g id="bell-b"><path d="M0,0 L18,22 M5,44 Q8,20 18,22 Q28,20 31,44Z" fill="#f2c14e" stroke="#a87b00" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="48" r="4" fill="#a87b00"/></g>
+            <path d="M0,0 l-13,-8 v16Z M0,0 l13,-8 v16Z" fill="#d62f36"/><circle r="4.5" fill="#d62f36"/>
+          </g>
         </g>
 
         <!-- mesa -->
-        <rect x="-1500" y="418" width="3400" height="1500" fill="#b3202a"/>
-        <rect x="-1500" y="418" width="3400" height="10" fill="#f8f1e4"/>
-        <path id="trim" stroke="#f2c14e" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" d="M-1500,444 H1900"/>
+        <g class="egg" id="egg-table" data-egg="table" role="button" tabindex="0">
+          <rect x="-1500" y="418" width="3400" height="1500" fill="#b3202a"/>
+          <rect x="-1500" y="418" width="3400" height="10" fill="#f8f1e4"/>
+          <path id="trim" stroke="#f2c14e" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" d="M-1500,444 H1900"/>
+        </g>
+
+        <!-- bolo-rei -->
+        <g transform="translate(206 458)">
+          <g class="prop" id="cake">
+            <ellipse cy="6" rx="52" ry="17" fill="#f8f1e4"/>
+            <ellipse rx="44" ry="18" fill="#d99a45" stroke="#8a5a1e" stroke-width="3"/>
+            <ellipse cy="-2" rx="15" ry="6" fill="#b3202a" stroke="#8a5a1e" stroke-width="3"/>
+            <g stroke-width="1.5">
+              <circle cx="-30" cy="-4" r="5" fill="#d62f36"/><circle cx="-12" cy="-11" r="4.5" fill="#3f9b4f"/>
+              <circle cx="14" cy="-11" r="5" fill="#ff9f1c"/><circle cx="31" cy="-2" r="4.5" fill="#d62f36"/>
+              <circle cx="20" cy="9" r="4.5" fill="#3f9b4f"/><circle cx="-18" cy="9" r="4.5" fill="#ff9f1c"/>
+            </g>
+            <g fill="#fff"><circle cx="-2" cy="11" r="2"/><circle cx="-36" cy="5" r="2"/><circle cx="3" cy="-13" r="2"/><circle cx="37" cy="7" r="2"/></g>
+          </g>
+        </g>
 
         <ellipse class="prop" id="oil" cx="122" cy="421" rx="118" ry="9" fill="#e6b422" opacity=".9"/>
 
         <!-- Baltazar -->
         <g transform="translate(122 420)">
-          <g id="fish">
+          <g id="fish" class="hit" role="button" tabindex="0">
             <g class="breath">
               <path class="tail" d="M-14,-32 C-18,-14 -34,-8 -42,2 C-24,1 -10,-3 0,-11 C10,-3 24,1 42,2 C34,-8 18,-14 14,-32Z" fill="#d9c9a3" stroke="#6b5836" stroke-width="3" stroke-linejoin="round"/>
               <path d="M0,-198 C40,-198 70,-166 70,-122 C70,-82 30,-54 15,-28 L-15,-28 C-30,-54 -70,-82 -70,-122 C-70,-166 -40,-198 0,-198Z" fill="#efe3c2" stroke="#6b5836" stroke-width="3"/>
@@ -161,7 +236,7 @@
 
         <!-- polvo (atrás da panela) -->
         <g transform="translate(316 330)">
-          <g class="prop" id="octopus">
+          <g class="prop hit" id="octopus" role="button" tabindex="0">
             <ellipse cx="0" cy="-34" rx="44" ry="42" fill="#a45cc4" stroke="#56246d" stroke-width="3"/>
             <rect x="-40" y="-30" width="80" height="44" fill="#a45cc4"/>
             <circle cx="-15" cy="-34" r="11" fill="#fff"/><circle cx="15" cy="-34" r="11" fill="#fff"/>
@@ -190,7 +265,7 @@
           </g>
         </g>
 
-        <g class="prop" id="tentacles" fill="none" stroke="#a45cc4" stroke-width="13" stroke-linecap="round">
+        <g class="prop hit" id="tentacles" fill="none" stroke="#a45cc4" stroke-width="13" stroke-linecap="round">
           <path d="M284,318 q-22,6 -20,34 q2,18 -12,20"/>
           <path d="M348,318 q22,6 20,34 q-2,18 12,20"/>
         </g>
@@ -206,7 +281,7 @@
 
         <!-- couve-de-bruxelas -->
         <g transform="translate(32 428)">
-          <g class="prop" id="sprout">
+          <g class="prop hit" id="sprout" role="button" tabindex="0">
             <circle cy="-30" r="30" fill="#8fc454" stroke="#3f6b1f" stroke-width="3"/>
             <path d="M-28,-24 Q-20,2 6,-2 M28,-24 Q22,-2 -4,0 M-22,-48 Q0,-66 22,-48" fill="none" stroke="#3f6b1f" stroke-width="2.5" stroke-linecap="round"/>
             <circle cx="-10" cy="-32" r="6" fill="#fff"/><circle cx="10" cy="-32" r="6" fill="#fff"/>
@@ -217,7 +292,7 @@
 
         <!-- Pai Natal -->
         <g transform="translate(310 424)">
-          <g class="prop" id="santa">
+          <g class="prop hit" id="santa" role="button" tabindex="0">
             <ellipse cx="-24" cy="-8" rx="23" ry="11" fill="#2a2018"/>
             <ellipse cx="24" cy="-8" rx="23" ry="11" fill="#2a2018"/>
             <path d="M-24,-34 V-12 M24,-34 V-12" stroke="#8f1c22" stroke-width="24"/>
@@ -246,12 +321,12 @@
         </g>
 
         <g id="particles"></g>
-      </svg>
-    </button>
+    </svg>
   </main>
 
   <footer class="bottombar">
     <p class="hint"><span id="hint"></span> <span class="dots" id="dots" aria-hidden="true"></span></p>
+    <p class="eggs-count" id="eggs-count"></p>
     <div class="actions">
       <button type="button" class="action" id="again-btn" hidden></button>
       <button type="button" class="action primary" id="share-btn"></button>
@@ -262,6 +337,8 @@
   <script src="js/i18n.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/share.js"></script>
+  <script src="js/bubble.js"></script>
+  <script src="js/eggs.js"></script>
   <script src="js/scene.js"></script>
 </body>
 </html>

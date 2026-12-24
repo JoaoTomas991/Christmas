@@ -1,7 +1,7 @@
 # Christmas 🎄🐟
 
 **Baltazar, o bacalhau fugitivo**, salta da panela da consoada para te desejar um Feliz Natal,
-no idioma do teu browser. Toca nele… há um segredo.
+no idioma do teu browser. Toca nele… há um segredo. E há surpresas escondidas no cenário.
 
 ## Ver localmente
 

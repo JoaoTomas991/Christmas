@@ -40,6 +40,13 @@ prendas. Entre cliques, o trenó passa na janela e pode ser apanhado.
 Um polvo indignado aparece, o Pai Natal junta-se à dança, a neve cai dentro da sala e toda a mesa dança. Depois há um botão
 para recomeçar.
 
+## Balões e surpresas
+
+Cada balão aparece junto de quem fala, com a cor e o nome da personagem, e desaparece depois do
+tempo de leitura. Só as personagens avançam a história. No cenário há cinco surpresas: a lua
+(Reis Magos), a janela (boneco de neve), as luzes (sinos), a meia (bengala doce e presente) e a
+toalha (bolo-rei).
+
 ## Idiomas
 
 - Português (PT e BR), inglês, espanhol, francês, italiano e alemão.
