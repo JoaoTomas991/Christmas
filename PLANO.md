@@ -61,8 +61,8 @@ desenhado no próprio browser (o nome não sai do aparelho) e pode ser guardado 
 
 ## Extras
 
-- **Sons:** gerados com a Web Audio API (sem ficheiros nem licenças). Começam desligados e há
-  um botão para ligar.
+- **Sons:** gerados com a Web Audio API (sem ficheiros nem licenças). Ligam-se no primeiro toque numa
+  personagem ou surpresa e há um botão para silenciar; a escolha fica guardada.
 - **Partilhar:** menu de partilha do telemóvel (`navigator.share`). Onde não existir, copia o
   link. O link não fixa o idioma, para cada pessoa ver a página na sua língua.
 - **Trocar idioma:** seletor discreto no canto, com a escolha guardada no browser.

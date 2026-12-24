@@ -1,4 +1,4 @@
-// Efeitos sonoros gerados com a Web Audio API. Começam sempre desligados.
+// Efeitos sonoros gerados com a Web Audio API. Ligam-se no primeiro toque na cena.
 (function () {
   'use strict';
 
@@ -64,21 +64,48 @@
     }
   };
 
+  // Quem silencia o site continua em silêncio nas visitas seguintes.
+  const STORAGE_KEY = 'baltazar-sound';
+
+  function muted() {
+    try { return localStorage.getItem(STORAGE_KEY) === 'off'; } catch (e) { return false; }
+  }
+
+  function remember(on) {
+    try { localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off'); } catch (e) { /* modo privado */ }
+  }
+
+  let chosen = muted();
+
+  // Tem de ser chamado a partir de um toque, por causa da política de autoplay.
+  function set(on) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return false;
+    enabled = on;
+    if (on) {
+      ctx = ctx || new AudioContext();
+      ctx.resume().catch(() => {});
+    } else if (ctx) {
+      ctx.suspend();
+    }
+    return enabled;
+  }
+
   window.Sound = {
     get enabled() { return enabled; },
 
-    // Tem de ser chamado a partir de um clique, por causa da política de autoplay.
+    // Botão de som.
     toggle() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return false;
-      enabled = !enabled;
-      if (enabled) {
-        ctx = ctx || new AudioContext();
-        ctx.resume();
-      } else if (ctx) {
-        ctx.suspend();
-      }
-      return enabled;
+      chosen = true;
+      remember(!enabled);
+      return set(!enabled);
+    },
+
+    // Primeiro toque na cena: liga o som, a não ser que já tenha havido uma escolha.
+    autoStart() {
+      if (chosen) return false;
+      chosen = true;
+      return set(true);
     },
 
     play(name) {

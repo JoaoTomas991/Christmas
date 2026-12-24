@@ -502,13 +502,17 @@
     if (isNew && found.size === Eggs.names.length) Reward.schedule(egg.delay + 3500);
   }
 
-  // Clique, toque ou teclado (Enter e espaço).
+  // Clique, toque ou teclado (Enter e espaço) numa personagem ou surpresa.
   function onActivate(element, handler) {
-    element.addEventListener('click', handler);
+    const activate = () => {
+      if (Sound.autoStart()) renderSound();
+      handler();
+    };
+    element.addEventListener('click', activate);
     element.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
-      handler();
+      activate();
     });
   }
 
@@ -547,7 +551,7 @@
   onActivate($('santa'), () => tapCharacter('santa'));
   onActivate($('sprout'), () => tapCharacter('sprout'));
   onActivate($('octopus'), () => tapCharacter('octopus'));
-  $('tentacles').addEventListener('click', () => tapCharacter('octopus'));
+  onActivate($('tentacles'), () => tapCharacter('octopus'));
   document.querySelectorAll('[data-egg]').forEach(el => onActivate(el, () => openEgg(el.dataset.egg)));
   $('again-btn').addEventListener('click', intro);
 
